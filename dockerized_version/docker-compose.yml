@@ -1,0 +1,66 @@
+server_pinger:
+  build: ./server
+  container_name: server_pinger
+  command:
+  - python
+  - /app/udp_pinger_server.py
+  environment:
+  - HOST=0.0.0.0
+  - PORT=${PING_PORT:-12345}
+  ports:
+  - ${PING_PORT:-12345}:${PING_PORT:-12345}/udp
+  networks:
+    labnet:
+      ipv4_address: 10.0.0.2
+server_hb:
+  build: ./server
+  container_name: server_hb
+  command:
+  - python
+  - /app/udp_hb_server.py
+  environment:
+  - HOST=0.0.0.0
+  - PORT=${HB_PORT:-12346}
+  ports:
+  - ${HB_PORT:-12346}:${HB_PORT:-12346}/udp
+  networks:
+    labnet:
+      ipv4_address: 10.0.0.4
+client_pinger:
+  build: ./client
+  container_name: client_pinger
+  depends_on:
+  - server_pinger
+  command:
+  - python
+  - /app/udp_pinger_client.py
+  environment:
+  - HOST=server_pinger
+  - PORT=${PING_PORT:-12345}
+  networks:
+    labnet:
+      ipv4_address: 10.0.0.3
+  stdin_open: true
+  tty: true
+client_hb:
+  build: ./client
+  container_name: client_hb
+  depends_on:
+  - server_hb
+  command:
+  - python
+  - /app/udp_hb_client.py
+  environment:
+  - HOST=server_hb
+  - PORT=${HB_PORT:-12346}
+  networks:
+    labnet:
+      ipv4_address: 10.0.0.5
+  stdin_open: true
+  tty: true
+networks:
+labnet:
+  driver: bridge
+  ipam:
+    config:
+    - subnet: 10.0.0.0/24

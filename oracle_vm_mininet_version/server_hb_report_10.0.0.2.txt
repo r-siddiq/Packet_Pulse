@@ -1,0 +1,10 @@
+HB 1: Messages received: sequence 1, time 12:29:02
+HB 2: Missing UDP heartbeat
+HB 3: Missing UDP heartbeat
+HB 4: Messages received: sequence 4, time 12:29:11
+HB 5: Missing UDP heartbeat
+HB 6: Messages received: sequence 6, time 12:29:17
+HB 7: Messages received: sequence 7, time 12:29:20
+HB 8: Messages received: sequence 8, time 12:29:23
+HB 9: Messages received: sequence 9, time 12:29:26
+HB 10: Messages received: sequence 10, time 12:29:29
